@@ -1,0 +1,98 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+int main() {
+    srand(time(0));
+    char playAgain;
+    int totalScore = 0;
+    int highScore = 0; // High Score tracker
+
+    do {
+        cout << "==============================" << endl;
+        cout << "   Welcome to Secret Number Challenge!" << endl;
+        cout << "==============================" << endl;
+
+        int maxRange;
+        int choice;
+
+        cout << "Choose difficulty level:" << endl;
+        cout << "1. Easy (1 - 50)" << endl;
+        cout << "2. Medium (1 - 100)" << endl;
+        cout << "3. Hard (1 - 500)" << endl;
+        cout << "Your choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            maxRange = 50;
+        } else if (choice == 2) {
+            maxRange = 100;
+        } else {
+            maxRange = 500;
+        }
+
+        int secretNumber = rand() % maxRange + 1;
+        int guess;
+        int attempts = 0;
+        const int maxAttempts = 7;
+        int roundScore = 0;
+
+        cout << "Try to guess the secret number between 1 and " << maxRange << endl;
+        cout << "You have " << maxAttempts << " attempts only." << endl;
+
+        while (attempts < maxAttempts) {
+            cout << "Enter your guess: ";
+            cin >> guess;
+            attempts++;
+
+            if (guess > secretNumber) {
+                cout << "Too high!" << endl;
+            } else if (guess < secretNumber) {
+                cout << "Too low!" << endl;
+            } else {
+                cout << "Congratulations! You guessed it in " << attempts << " attempts." << endl;
+
+                // Score calculation based on difficulty and attempts
+                if (choice == 1) {
+                    roundScore = 50 - (attempts * 5);
+                } else if (choice == 2) {
+                    roundScore = 100 - (attempts * 10);
+                } else {
+                    roundScore = 200 - (attempts * 15);
+                }
+
+                if (roundScore < 0) roundScore = 0;
+                totalScore += roundScore;
+
+                cout << "You earned " << roundScore << " points this round." << endl;
+                break;
+            }
+        }
+
+        if (guess != secretNumber) {
+            cout << "Out of attempts! The secret number was: " << secretNumber << endl;
+            cout << "No points earned this round." << endl;
+        }
+
+        cout << "Total score so far: " << totalScore << endl;
+
+        // High Score update
+        if (totalScore > highScore) {
+            highScore = totalScore;
+            cout << "🎉 New High Score! Current record: " << highScore << endl;
+        } else {
+            cout << "High Score remains: " << highScore << endl;
+        }
+
+        cout << "Play again? (y/n): ";
+        cin >> playAgain;
+
+    } while (playAgain == 'y' || playAgain == 'Y');
+
+    cout << "Final score: " << totalScore << endl;
+    cout << "Highest score achieved: " << highScore << endl;
+    cout << "Thanks for playing Secret Number Challenge, Ziad!" << endl;
+    return 0;
+}
